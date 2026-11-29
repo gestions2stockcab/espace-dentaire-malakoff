@@ -25,7 +25,8 @@
 (function(){
   var M={'14724502':'RDV orthodontie enfant','14724487':'RDV orthodontie adulte','15912191':'RDV 1er parodontie','15912190':'RDV urgence parodontie',
          '3140869':'RDV urgence dentaire','3140867':'RDV 1re consultation','3140870':'RDV contrôle / détartrage'};
-  function nom(h){var m=h.match(/motiveIds(?:%5B%5D|\[\])=(\d+)/);if(m&&M[m[1]])return M[m[1]];
+  var PR={'80622651':'RDV rapide Dr Shana Slama','92277992':'RDV rapide Georges Kames','82369354':'RDV rapide Lucie Gionti'};
+  function nom(h){var p=h.match(/practitionerId=(\d+)/);if(p&&PR[p[1]])return PR[p[1]];var m=h.match(/motiveIds(?:%5B%5D|\[\])=(\d+)/);if(m&&M[m[1]])return M[m[1]];
     if(/alicia-soussan/.test(h))return 'RDV 1er implantologie';if(/specialities/.test(h))return 'RDV choix dentiste / orthodontie';if(/specialityId=270/.test(h))return 'RDV orthodontie (liste)';
     if(/specialityId=1\b/.test(h))return 'RDV dentiste (liste)';return 'RDV autre';}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="doctolib.fr"]');
