@@ -193,7 +193,7 @@ function delta(c,p){var P=PL[PER],prev='<div class="d prev">'+P.pl+' : <b>'+fmt(
 function mapd(a){var m={};(a||[]).forEach(function(x){m[x.d]=x.v||0});return m;}
 function series(d){var ev=d.events_daily||{},doc=mapd(ev.doctolib),tel=mapd(ev.tel);
   var td=new Date().toLocaleDateString('sv-SE');  // aujourd'hui (heure locale) : GoatCounter renvoie aussi le lendemain, vide
-  return (d.daily||[]).filter(function(x){return x.d<=td}).map(function(x){var a=doc[x.d]||0,b=tel[x.d]||0;return {d:x.d,v:Math.max(0,(x.v||0)-a-b),doc:a,tel:b};});}
+  return (d.daily||[]).filter(function(x){return x.d<=td}).map(function(x){var a=doc[x.d]||0,b=tel[x.d]||0;var e=d.events_all?(d.events_all[x.d]||0):a+b;return {d:x.d,v:Math.max(0,(x.v||0)-e),doc:a,tel:b};});}
 function sum(a,k){return a.reduce(function(s,x){return s+(x[k]||0)},0);}
 function agg(a,per,k,max){if(per==='j')return a.slice(-max).map(function(x){return {d:x.d,v:x[k],lab:dlabel(x.d),tip:dlong(x.d)}});
   var out=[];if(per==='s'){for(var i=a.length;i>0;i-=7){var s=a.slice(Math.max(0,i-7),i);out.unshift({d:s[0].d,v:sum(s,k),lab:dlabel(s[0].d),tip:'Semaine du '+dlabel(s[0].d)});}}
