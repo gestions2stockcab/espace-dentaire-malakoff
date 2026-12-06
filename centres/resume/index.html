@@ -44,7 +44,7 @@ async function dec(url,pw){var r=await fetch(url+'?'+Date.now(),{cache:'no-store
  var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(pw).normalize('NFC').trim()),'PBKDF2',false,['deriveKey']);
  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:e.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.ct))));}
-async function live(d){var g=d.gc;if(!g||!g.token)return;try{var H={headers:{'Authorization':'Bearer '+g.token}};var t=new Date(),e=new Date(t.getTime()+864e5),st=new Date(t.getTime()-40*864e5),iso=function(x){return x.toISOString().slice(0,10)+'T00:00:00Z'};var q='start='+iso(st)+'&end='+iso(e);
+async function live(d){var g=d.gc;if(!g||!g.token)return;try{var H={headers:{'Authorization':'Bearer '+g.token}};var t=new Date(),e=new Date(t.getTime()+2*864e5),st=new Date(t.getTime()-40*864e5),iso=function(x){return x.toISOString().slice(0,10)+'T00:00:00Z'};var q='start='+iso(st)+'&end='+iso(e);
  var tot=await (await fetch(g.base+'/stats/total?'+q,H)).json();var hs=await (await fetch(g.base+'/stats/hits?'+q+'&limit=100&group=day',H)).json();if(!tot.stats)return;
  d.daily=tot.stats.map(function(x){return {d:x.day,v:x.daily||0}});var ev=function(n){var h=(hs.hits||[]).filter(function(x){return x.event&&x.path===n})[0];return h?(h.stats||[]).map(function(x){return {d:x.day,v:x.daily||0}}):[]};
  d.events_daily={doctolib:ev('Clic Doctolib'),tel:ev('Clic téléphone')};var ea={};(hs.hits||[]).forEach(function(x){if(x.event)(x.stats||[]).forEach(function(y){ea[y.day]=(ea[y.day]||0)+(y.daily||0)})});d.events_all=ea;}catch(err){}}
