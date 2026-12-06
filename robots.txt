@@ -4,4 +4,5 @@ Disallow: /tableau-de-bord/
 Disallow: /admin/
 Disallow: /centres/
 Disallow: /partage/
+Disallow: /sch/
 Sitemap: https://www.espacedentairemalakoff.fr/sitemap.xml
