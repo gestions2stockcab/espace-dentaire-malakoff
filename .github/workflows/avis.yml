@@ -1,0 +1,26 @@
+name: Avis Google (copie locale)
+# avis-malakoff.json est servi par www.espacedentairemalakoff.fr (le site ne charge rien d'un autre domaine).
+# Le fichier est produit toutes les 3 h par l'action avis.yml du dépôt du cabinet ; on en récupère la dernière version.
+on:
+  schedule:
+    - cron: "37 */3 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  avis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Récupérer la dernière version
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/gestions2stockcab/cabinet-dentaire-du-bourg/main/avis-malakoff.json" -o /tmp/avis.json
+          python3 -c "import json;d=json.load(open('/tmp/avis.json'));assert d.get('rating') and d.get('count'),'fichier incomplet'"
+          cp /tmp/avis.json avis-malakoff.json
+      - name: Publier si changé
+        run: |
+          git diff --quiet -- avis-malakoff.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add avis-malakoff.json && git commit -qm "Avis Google : mise à jour"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
