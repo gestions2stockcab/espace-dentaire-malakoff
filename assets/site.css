@@ -481,7 +481,7 @@ h2.suite{margin-top:56px}
 .map-infos{padding:32px}.map-infos h3{font-size:26px;margin-bottom:12px}.map-infos p{margin:0 0 10px;font-size:15.5px}
 @media(max-width:860px){.map-carte{grid-template-columns:1fr}.map{min-height:300px}}
 @media(max-width:700px){.avis-mk .avis-carte{grid-template-columns:1fr;padding:26px;gap:22px}.avis-mk .score{font-size:46px}}
-:root{--ph1:url(3661d6d9c642.webp);--ph2:url(c9c0e86dd4a7.webp);--ph3:url(14e533a29b1a.webp);--ph4:url(651e766d062e.webp)}
+:root{--ph1:url(7329de3a5113.webp);--ph2:url(d55e82264b7f.webp);--ph3:url(14e533a29b1a.webp);--ph4:url(651e766d062e.webp)}
 /* ===== photos immersives ===== */
 .hero{min-height:calc(100vh - 110px);display:flex;align-items:center;background:linear-gradient(100deg,rgba(18,34,68,.9) 0%,rgba(18,34,68,.72) 38%,rgba(18,34,68,.25) 70%,rgba(18,34,68,.05) 100%),var(--ph1) center 42%/cover!important;padding:120px 0!important;border:0}
 .hero .wrap{width:100%}
