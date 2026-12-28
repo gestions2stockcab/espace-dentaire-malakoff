@@ -2,6 +2,12 @@
  "image": "https://www.espacedentairemalakoff.fr/assets/og.jpg",
  "items": [
   {
+   "date": "2026-12-28",
+   "titre": "La contention après un traitement d’orthodontie",
+   "texte": "Une fois l’appareil retiré, les dents ont tendance à vouloir reprendre leur place d’origine. La contention sert à garder le résultat obtenu.",
+   "url": "https://www.espacedentairemalakoff.fr/c/article-contention-apres-orthodontie/"
+  },
+  {
    "date": "2026-12-24",
    "titre": "Greffe osseuse et sinus lift : pourquoi avant un implant ?",
    "texte": "Un implant a besoin d’os pour tenir. Quand il en manque, une greffe osseuse ou un sinus lift permet souvent de préparer le terrain. Voici en quoi cela consiste.",
@@ -54,12 +60,6 @@
    "titre": "Aligneurs invisibles ou appareil fixe : comment choisir ?",
    "texte": "Gouttières transparentes, attaches en métal ou en céramique, appareil côté langue : chaque technique a ses atouts. Le choix se fait avec l’orthodontiste, après un bilan.",
    "url": "https://www.espacedentairemalakoff.fr/c/article-aligneurs-ou-appareil-fixe/"
-  },
-  {
-   "date": "2026-11-01",
-   "titre": "Gencives qui saignent",
-   "texte": "Gencives qui saignent au brossage ? Le programme d’hygiène pour retrouver des gencives saines.",
-   "url": "https://www.espacedentairemalakoff.fr/c/actu-2026-11-gencives/"
   }
  ]
 }
